@@ -8,13 +8,13 @@
 
 The **Piloterr Ocean.io Scraper API** lets you extract public data from Ocean.io as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **Oceanio Search API** — Search the Ocean.io B2B database by domain to find similar companies, retrieve contact details, employee profiles, and social network links.
+- **Oceanio Search API** — Search Ocean.io by domain or company name to find the matching company, similar companies, contacts, and people.
 
 Use it for lead generation, CRM enrichment, market mapping, investment research or job market analytics.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Oceanio Search API](#oceanio-search-api) | `/v2/oceanio/search` | 1 | Search the Ocean.io B2B database by domain to find similar companies, retrieve contact details, employee profiles, and social network links. |
+| [Oceanio Search API](#oceanio-search-api) | `/v2/oceanio/search` | 1 | Search Ocean.io by domain or company name to find the matching company, similar companies, contacts, and people. |
 
 ## Table of contents
 
@@ -44,7 +44,7 @@ pip install requests        # Python
 
 ## Oceanio Search API
 
-Search the Ocean.io B2B database by domain to find similar companies, retrieve contact details, employee profiles, and social network links.
+Search Ocean.io by domain or company name to find the matching company, similar companies, contacts, and people.
 
 `GET | POST https://api.piloterr.com/v2/oceanio/search` · **1 credit per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -52,7 +52,7 @@ Search the Ocean.io B2B database by domain to find similar companies, retrieve c
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Domain name or keyword to search for similar companies in the Ocean.io B2B database. |
+| `query` | string | ✅ | Domain or company name. |
 
 ### Python example
 
@@ -82,25 +82,12 @@ type OceanioSearch = {
   total?: number;
   people?: {
     "google.com"?: {
+      id?: string;
       photo?: string;
+      job_title?: string;
       last_name?: string;
       first_name?: string;
     }[];
-    "yandex.com"?: {
-      photo?: string;
-      last_name?: string;
-      first_name?: string;
-    }[];
-    "marcombo.com"?: {
-      photo?: string;
-      last_name?: string;
-      first_name?: string;
-    }[];
-    "wordcruncher.com"?: {
-      photo?: string;
-      last_name?: string;
-      first_name?: string;
-    };
   };
   results?: {
     url?: string;
@@ -114,27 +101,36 @@ type OceanioSearch = {
       primary?: boolean;
     }[];
     countries?: string[];
+    locations?: {
+      region?: string;
+      country?: string;
+      locality?: string;
+    }[];
+    industries?: string[];
+    description?: string;
     company_size?: string;
     people_count?: number;
+    year_founded?: number;
     website_status?: number;
-    social_networks?: {
-      url?: string;
-      platform?: string;
-    }[];
   }[];
   companies?: {
     url?: string;
     logo?: string;
     name?: string;
     domain?: string;
-    emails?: string[];
-    phones?: {
-      number?: string;
+    locations?: {
+      region?: string;
       country?: string;
+      locality?: string;
+      postal_code?: string;
+      street_address?: string;
     }[];
-    countries?: string[];
+    industries?: string[];
+    description?: string;
     company_size?: string;
     people_count?: number;
+    year_founded?: number;
+    website_status?: number;
     social_networks?: {
       url?: string;
       platform?: string;
@@ -174,110 +170,80 @@ Example response from the API reference, abridged — real values depend on the 
 
 ```json
 {
-  "total": 1,
+  "total": 17286,
   "people": {
     "google.com": [
       {
-        "photo": "https://media-exp1.licdn.com/dms/image/C4D03AQE1A-2kuJR5ZA/profile-displayphoto-shrink_800_800/0/1580256970663?e=2147483647&v=beta&t=-oVy…",
-        "last_name": "example",
-        "first_name": "example"
-      },
-      {
-        "photo": "https://media-exp1.licdn.com/dms/image/C4D03AQE29O-Tbfkb_A/profile-displayphoto-shrink_200_200/0/1519574142787?e=1661385600&v=beta&t=9Y2_…",
+        "id": "aadeeshgarg",
+        "photo": "https://images.aviato.co/entity-images/person?id=fTAjrx0423cxW2eaUfbHYo8xx9PcxoI",
+        "job_title": "Software Engineer",
         "last_name": "example",
         "first_name": "example"
       }
-    ],
-    "yandex.com": [
-      {
-        "photo": "https://media-exp1.licdn.com/dms/image/C4D03AQGH7itIEWYS-w/profile-displayphoto-shrink_200_200/0/1607512053171?e=1648684800&v=beta&t=ye8K…",
-        "last_name": "example",
-        "first_name": "example"
-      },
-      {
-        "photo": "https://media-exp1.licdn.com/dms/image/C4D03AQHkYhsoMlKqEQ/profile-displayphoto-shrink_200_200/0/1607423522134?e=1654732800&v=beta&t=adcI…",
-        "last_name": "example",
-        "first_name": "example"
-      }
-    ],
-    "marcombo.com": [
-      {
-        "photo": "https://media.licdn.com/dms/image/v2/C4E03AQFzXVASaHow2g/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/162435…",
-        "last_name": "example",
-        "first_name": "example"
-      },
-      {
-        "photo": "https://media.licdn.com/dms/image/v2/C4E03AQGdnGevR24XVw/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/154825…",
-        "last_name": "example",
-        "first_name": "example"
-      }
-    ],
-    "wordcruncher.com": {
-      "photo": "https://media.licdn.com/dms/image/v2/D5603AQF5grN6qUa68Q/profile-displayphoto-shrink_200_200/B56ZewOYgIHQAY-/0/1751008250509?e=1770249600…",
-      "last_name": "example",
-      "first_name": "example"
-    }
+    ]
   },
   "results": [
     {
-      "url": "https://yandex.com/",
-      "logo": "https://cdn.ocean.io/logos/yandex.com/06e6d49be593e44ad146aca4fd704e7b95827e0c.png",
+      "url": "http://www.baidu.com/baidu.html?from=noscript",
+      "logo": "https://cdn.ocean.io/logos/baidu.com/82b9ece05c9d92c810fabbc84a208c16a1cfad5d.png",
+      "name": "Baidu",
+      "score": 1,
+      "domain": "baidu.com",
+      "phones": [
+        {}
+      ],
+      "countries": [
+        "au",
+        "cn"
+      ],
+      "locations": [
+        {}
+      ],
+      "industries": [
+        "Software Engineering"
+      ],
+      "description": "Most of Baidu's revenue comes from Baidu core, with the rest coming from video-streaming subsidiary iQiyi. The firm's main businesses inc…",
+      "company_size": "I",
+      "people_count": 18178,
+      "year_founded": 2000,
+      "website_status": 13
+    },
+    {
+      "url": "https://yandex.com",
+      "logo": "https://cdn.ocean.io/logos/yandex.com/23288ad569a8afc502172adfec84075aa76e3d91.png",
       "name": "Yandex",
       "score": 1,
       "domain": "yandex.com",
       "phones": [
-        {},
         {}
       ],
-      "countries": [
-        "br",
-        "by"
+      "locations": [
+        {}
       ],
+      "description": "Yandex International PJSC is a technology company that provides intelligent products and services managed by machine learning.",
       "company_size": "I",
-      "people_count": 16417,
-      "website_status": 3,
-      "social_networks": [
-        {},
-        {}
-      ]
-    },
-    {
-      "url": "https://wordcruncher.com/",
-      "logo": "https://cdn.ocean.io/logos/wordcruncher.com/8255cc5617d89709428e9d5e932be29d0bf5d0ad.png",
-      "name": "WordCruncher",
-      "score": 0.6465531587600708,
-      "domain": "wordcruncher.com",
-      "countries": [
-        "us"
-      ],
-      "company_size": "11-50",
-      "people_count": 2,
-      "website_status": 1,
-      "social_networks": [
-        {},
-        {}
-      ]
+      "people_count": 16802,
+      "year_founded": 1997,
+      "website_status": 1
     }
   ],
   "companies": [
     {
-      "url": "https://www.google.com/",
-      "logo": "https://cdn.ocean.io/logos/google.com/695712165c77cdf4b1c56c68bbf5cb6951e03d6c.png",
+      "url": "https://www.google.com",
+      "logo": "https://cdn.ocean.io/logos/google.com/a9f28f00b14b94419d51c0c9c5ed9ba53dfdf235.png",
       "name": "Google",
       "domain": "google.com",
-      "emails": [
-        "account-withdrawal@google.com"
-      ],
-      "phones": [
-        {},
+      "locations": [
         {}
       ],
-      "countries": [
-        "ar",
-        "au"
+      "industries": [
+        "Software Engineering"
       ],
+      "description": "Google provides internet products and services, including online search, advertising, YouTube, Android and Google Cloud.",
       "company_size": "I",
-      "people_count": 350846,
+      "people_count": 426322,
+      "year_founded": 1996,
+      "website_status": 1,
       "social_networks": [
         {},
         {}
@@ -294,9 +260,6 @@ Example response from the API reference, abridged — real values depend on the 
 | `total` | integer |  |
 | `people` | object |  |
 | `people.google.com[]` | object[] |  |
-| `people.yandex.com[]` | object[] |  |
-| `people.marcombo.com[]` | object[] |  |
-| `people.wordcruncher.com` | object |  |
 | `results[]` | object[] |  |
 | `results[].url` | string |  |
 | `results[].logo` | string |  |
@@ -305,17 +268,20 @@ Example response from the API reference, abridged — real values depend on the 
 | `results[].domain` | string |  |
 | `results[].phones[]` | object[] |  |
 | `results[].countries` | string[] |  |
+| `results[].locations[]` | object[] |  |
+| `results[].industries` | string[] |  |
+| `results[].description` | string |  |
 | `results[].company_size` | string |  |
 | `results[].people_count` | integer |  |
+| `results[].year_founded` | integer |  |
 | `results[].website_status` | integer |  |
-| `results[].social_networks[]` | object[] |  |
 | `companies[]` | object[] |  |
 | `companies[].url` | string |  |
 | `companies[].logo` | string |  |
 | `companies[].name` | string |  |
 | `companies[].domain` | string |  |
-| `companies[].emails` | string[] |  |
-| `companies[].phones[]` | object[] |  |
+| `companies[].locations[]` | object[] |  |
+| `companies[].industries` | string[] |  |
 
 ## Code examples in other languages
 
@@ -363,7 +329,7 @@ Credits per call: `/v2/oceanio/search` **1**. See the [Piloterr website](https:/
 
 ### What data does the Ocean.io API return?
 
-Each endpoint returns structured JSON: **Oceanio Search** — `total`, `people`, `people.google.com[]`, `people.yandex.com[]`, `people.marcombo.com[]`, `people.wordcruncher.com`.
+Each endpoint returns structured JSON: **Oceanio Search** — `total`, `people`, `people.google.com[]`, `results[]`, `results[].url`, `results[].logo`.
 
 ### Which languages are supported?
 
