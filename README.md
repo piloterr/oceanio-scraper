@@ -14,7 +14,7 @@ Use it for lead generation, CRM enrichment, market mapping, investment research 
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Oceanio Search API](#oceanio-search-api) | `/v2/oceanio/search` | 1 | Search Ocean.io by domain or company name to find the matching company, similar companies, contacts, and people. |
+| [Oceanio Search API](#oceanio-search-api) | `/v2/oceanio/search` | 100 | Search Ocean.io by domain or company name to find the matching company, similar companies, contacts, and people. |
 
 ## Table of contents
 
@@ -46,7 +46,7 @@ pip install requests        # Python
 
 Search Ocean.io by domain or company name to find the matching company, similar companies, contacts, and people.
 
-`GET | POST https://api.piloterr.com/v2/oceanio/search` · **1 credit per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/oceanio/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -325,7 +325,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/oceanio/search` **1**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/oceanio/search` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
 
 ### What data does the Ocean.io API return?
 
