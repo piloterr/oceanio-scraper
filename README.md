@@ -1,20 +1,20 @@
 <p align="center">
-  <a href="https://www.piloterr.com"><img src="images/banner.png" alt="Ocean.io Scraper API by Piloterr – scrape Ocean.io data as JSON" width="100%"></a>
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oceanio-scraper"><img src="images/banner.png" alt="Ocean.io Scraper API by Piloterr – scrape Ocean.io data as JSON" width="100%"></a>
 </p>
 
 # Ocean.io Scraper API
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=oceanio-scraper) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The **Piloterr Ocean.io Scraper API** lets you extract public data from Ocean.io as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **Oceanio Search API** — Search Ocean.io by domain or company name to find the matching company, similar companies, contacts, and people.
+- **Oceanio Search API** — Search Ocean.io by domain or company name and get the matched company, similar companies and the people linked to the domain.
 
 Use it for lead generation, CRM enrichment, market mapping, investment research or job market analytics.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Oceanio Search API](#oceanio-search-api) | `/v2/oceanio/search` | 100 | Search Ocean.io by domain or company name to find the matching company, similar companies, contacts, and people. |
+| [Oceanio Search API](#oceanio-search-api) | `/v2/oceanio/search` | 100 | Search Ocean.io by domain or company name and get the matched company, similar companies and the people linked to the domain. |
 
 ## Table of contents
 
@@ -30,7 +30,7 @@ Use it for lead generation, CRM enrichment, market mapping, investment research 
 
 ## How it works
 
-1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com).
+1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=oceanio-scraper).
 2. **Send a `GET` (or `POST`) request** to `https://api.piloterr.com/v2/...` with the header `x-api-key: YOUR_API_KEY`.
 3. **Receive structured JSON** — Piloterr handles rendering, proxies, retries and parsing.
 
@@ -44,7 +44,7 @@ pip install requests        # Python
 
 ## Oceanio Search API
 
-Search Ocean.io by domain or company name to find the matching company, similar companies, contacts, and people.
+Search Ocean.io by domain or company name and get the matched company, similar companies and the people linked to the domain.
 
 `GET | POST https://api.piloterr.com/v2/oceanio/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -52,7 +52,7 @@ Search Ocean.io by domain or company name to find the matching company, similar 
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Domain or company name. |
+| `query` | string | ✅ | Company domain, company name or website link. |
 
 ### Python example
 
@@ -65,7 +65,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/oceanio/search",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "google.com",
+        "query": "stripe.com",
     },
     timeout=120,
 )
@@ -81,13 +81,7 @@ print(json.dumps(data, indent=2, ensure_ascii=False)[:2000])
 type OceanioSearch = {
   total?: number;
   people?: {
-    "google.com"?: {
-      id?: string;
-      photo?: string;
-      job_title?: string;
-      last_name?: string;
-      first_name?: string;
-    }[];
+    "stripe.com"?: unknown[];
   };
   results?: {
     url?: string;
@@ -95,15 +89,8 @@ type OceanioSearch = {
     name?: string;
     score?: number;
     domain?: string;
-    phones?: {
-      number?: string;
-      country?: string;
-      primary?: boolean;
-    }[];
     countries?: string[];
     locations?: {
-      region?: string;
-      country?: string;
       locality?: string;
     }[];
     industries?: string[];
@@ -112,18 +99,19 @@ type OceanioSearch = {
     people_count?: number;
     year_founded?: number;
     website_status?: number;
+    social_networks?: {
+      url?: string;
+      platform?: string;
+    }[];
   }[];
   companies?: {
     url?: string;
     logo?: string;
     name?: string;
     domain?: string;
+    countries?: string[];
     locations?: {
-      region?: string;
-      country?: string;
       locality?: string;
-      postal_code?: string;
-      street_address?: string;
     }[];
     industries?: string[];
     description?: string;
@@ -139,7 +127,7 @@ type OceanioSearch = {
 };
 
 const params = new URLSearchParams({
-  "query": "google.com",
+  "query": "stripe.com",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/oceanio/search?${params}`, {
@@ -160,7 +148,7 @@ POST https://api.piloterr.com/v2/oceanio/search
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "google.com"}
+{"query": "stripe.com"}
 ```
 </details>
 
@@ -170,80 +158,88 @@ Example response from the API reference, abridged — real values depend on the 
 
 ```json
 {
-  "total": 17286,
+  "total": 11123,
   "people": {
-    "google.com": [
-      {
-        "id": "aadeeshgarg",
-        "photo": "https://images.aviato.co/entity-images/person?id=fTAjrx0423cxW2eaUfbHYo8xx9PcxoI",
-        "job_title": "Software Engineer",
-        "last_name": "example",
-        "first_name": "example"
-      }
-    ]
+    "stripe.com": []
   },
   "results": [
     {
-      "url": "http://www.baidu.com/baidu.html?from=noscript",
-      "logo": "https://cdn.ocean.io/logos/baidu.com/82b9ece05c9d92c810fabbc84a208c16a1cfad5d.png",
-      "name": "Baidu",
+      "url": "https://omise.co",
+      "logo": "https://cdn.ocean.io/logos/omise.co/d48b1be4c2945ade0084ca70c26d2ae5d1106997.png",
+      "name": "Omise",
       "score": 1,
-      "domain": "baidu.com",
-      "phones": [
-        {}
-      ],
+      "domain": "omise.co",
       "countries": [
-        "au",
-        "cn"
+        "jp",
+        "my"
       ],
       "locations": [
         {}
       ],
       "industries": [
-        "Software Engineering"
+        "Payments",
+        "Financial Services"
       ],
-      "description": "Most of Baidu's revenue comes from Baidu core, with the rest coming from video-streaming subsidiary iQiyi. The firm's main businesses inc…",
-      "company_size": "I",
-      "people_count": 18178,
-      "year_founded": 2000,
-      "website_status": 13
+      "description": "Founded in 2013, Omise specializes in online payment solutions designed to help businesses thrive in the digital economy. We believe that…",
+      "company_size": "1001-5000",
+      "people_count": 376,
+      "year_founded": 2013,
+      "website_status": 0,
+      "social_networks": [
+        {},
+        {}
+      ]
     },
     {
-      "url": "https://yandex.com",
-      "logo": "https://cdn.ocean.io/logos/yandex.com/23288ad569a8afc502172adfec84075aa76e3d91.png",
-      "name": "Yandex",
+      "url": "https://www.pesapal.com",
+      "logo": "https://cdn.ocean.io/logos/pesapal.com/c40ae708fb556c7ed0fe32b319f6ce6f2d2d53ba.png",
+      "name": "Pesapal",
       "score": 1,
-      "domain": "yandex.com",
-      "phones": [
-        {}
+      "domain": "pesapal.com",
+      "countries": [
+        "ke",
+        "rw"
       ],
       "locations": [
         {}
       ],
-      "description": "Yandex International PJSC is a technology company that provides intelligent products and services managed by machine learning.",
-      "company_size": "I",
-      "people_count": 16802,
-      "year_founded": 1997,
-      "website_status": 1
+      "industries": [
+        "Payments",
+        "Financial Services"
+      ],
+      "description": "We’re the leading payment services company with local know-how in building payments and business tools for Africa. Since 2009 we’ve empow…",
+      "company_size": "1001-5000",
+      "people_count": 301,
+      "year_founded": 2009,
+      "website_status": 0,
+      "social_networks": [
+        {},
+        {}
+      ]
     }
   ],
   "companies": [
     {
-      "url": "https://www.google.com",
-      "logo": "https://cdn.ocean.io/logos/google.com/a9f28f00b14b94419d51c0c9c5ed9ba53dfdf235.png",
-      "name": "Google",
-      "domain": "google.com",
+      "url": "https://stripe.com",
+      "logo": "https://cdn.ocean.io/logos/stripe.com/bc743000320fa743a12384b7ba496bb3b68216c4.png",
+      "name": "Stripe",
+      "domain": "stripe.com",
+      "countries": [
+        "au",
+        "br"
+      ],
       "locations": [
         {}
       ],
       "industries": [
-        "Software Engineering"
+        "Payments",
+        "Financial Services"
       ],
-      "description": "Google provides internet products and services, including online search, advertising, YouTube, Android and Google Cloud.",
-      "company_size": "I",
-      "people_count": 426322,
-      "year_founded": 1996,
-      "website_status": 1,
+      "description": "Stripe builds programmable financial services. Millions of companies—from the world’s largest enterprises to the most ambitious startups—…",
+      "company_size": "50000+",
+      "people_count": 15271,
+      "year_founded": 2009,
+      "website_status": 0,
       "social_networks": [
         {},
         {}
@@ -257,16 +253,15 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `total` | integer |  |
-| `people` | object |  |
-| `people.google.com[]` | object[] |  |
-| `results[]` | object[] |  |
+| `total` | integer | Number of similar companies the site reports, more than the number returned. |
+| `people` | object | People grouped by domain: first_name, last_name, job_title, photo and id when known. |
+| `people.stripe.com` | any[] |  |
+| `results[]` | object[] | Similar companies: name, domain, url, firmographic fields and a relevance score when given. |
 | `results[].url` | string |  |
 | `results[].logo` | string |  |
 | `results[].name` | string |  |
 | `results[].score` | integer |  |
 | `results[].domain` | string |  |
-| `results[].phones[]` | object[] |  |
 | `results[].countries` | string[] |  |
 | `results[].locations[]` | object[] |  |
 | `results[].industries` | string[] |  |
@@ -275,13 +270,14 @@ Example response from the API reference, abridged — real values depend on the 
 | `results[].people_count` | integer |  |
 | `results[].year_founded` | integer |  |
 | `results[].website_status` | integer |  |
-| `companies[]` | object[] |  |
+| `results[].social_networks[]` | object[] |  |
+| `companies[]` | object[] | The matched company, with the same fields as a result. |
 | `companies[].url` | string |  |
 | `companies[].logo` | string |  |
 | `companies[].name` | string |  |
 | `companies[].domain` | string |  |
+| `companies[].countries` | string[] |  |
 | `companies[].locations[]` | object[] |  |
-| `companies[].industries` | string[] |  |
 
 ## Code examples in other languages
 
@@ -310,7 +306,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **No infrastructure** — no proxies, headless browsers or CAPTCHA solving to run yourself.
 - **Structured JSON** — stable, documented fields instead of brittle HTML selectors.
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
-- **One API key, hundreds of sources** — Ocean.io plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
+- **One API key, hundreds of sources** — Ocean.io plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=oceanio-scraper).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
 - **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
@@ -326,11 +322,11 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/oceanio/search` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/oceanio/search` **100**. See the [Piloterr website](https://www.piloterr.com?utm_source=github&utm_medium=referral&utm_campaign=oceanio-scraper) for plans.
 
 ### What data does the Ocean.io API return?
 
-Each endpoint returns structured JSON: **Oceanio Search** — `total`, `people`, `people.google.com[]`, `results[]`, `results[].url`, `results[].logo`.
+Each endpoint returns structured JSON: **Oceanio Search** — `total`, `people`, `people.stripe.com`, `results[]`, `results[].url`, `results[].logo`.
 
 ### Which languages are supported?
 
@@ -365,20 +361,20 @@ Use Piloterr from your own language with a typed client:
 ## Support
 
 - 💬 Join the [Piloterr Discord](https://discord.gg/CFj3ph8aHU) to ask questions and share what you build.
-- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library).
-- 🔑 [Get your API key](https://app.piloterr.com).
+- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=oceanio-scraper).
+- 🔑 [Get your API key](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=oceanio-scraper).
 
 ---
 
 <p align="center">
-  <a href="https://www.piloterr.com">
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oceanio-scraper">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
       <img src="images/logo.svg" alt="Piloterr" height="32">
     </picture>
   </a>
   <br>
-  <sub>Built by <a href="https://www.piloterr.com">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
+  <sub>Built by <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=oceanio-scraper">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
 </p>
 
 <sub>Ocean.io is a trademark of its respective owner. This repository is not affiliated with or endorsed by Ocean.io. Examples are released under the MIT license.</sub>
